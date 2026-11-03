@@ -59,11 +59,11 @@ jobs:
           rm -rf ./common/android/abi_gki_protected_exports_* || echo "No protected exports!"
           sed -i 's/check_defconfig//' ./common/build.config.gki
           sed -i '$s|echo "\$res"|echo ""|' ./common/scripts/setlocalversion
-          sed -i \
-              -e '/^[[:space:]]*if (key_pass)$/i #ifdef USE_PKCS11_ENGINE' \
-              -e '/ENGINE_ctrl_cmd_string(e, "PIN", key_pass, 0)/a #endif' \
-              common/certs/extract-cert.c
-          sed -i 's|^\(\$(obj)/config_data:\) arch/arm64/configs/gki-stock_defconfig FORCE|\1 $(KCONFIG_CONFIG) FORCE|' ./common/kernel/Makefile
+          # sed -i \
+          #    -e '/^[[:space:]]*if (key_pass)$/i #ifdef USE_PKCS11_ENGINE' \
+          #    -e '/ENGINE_ctrl_cmd_string(e, "PIN", key_pass, 0)/a #endif' \
+          #    common/certs/extract-cert.c
+          # sed -i 's|^\(\$(obj)/config_data:\) arch/arm64/configs/gki-stock_defconfig FORCE|\1 $(KCONFIG_CONFIG) FORCE|' ./common/kernel/Makefile
           # cd common
           curl -LSs "https://raw.githubusercontent.com/tiann/KernelSU/refs/heads/main/kernel/setup.sh" | bash -
           cd KernelSU
@@ -79,8 +79,8 @@ jobs:
           echo "Changing to configuration directory: /mnt/kernel_workspace..."
           cd "/mnt/kernel_workspace"
           echo "Adding configuration settings to gki_defconfig..."
-          echo "CONFIG_NETFILTER_XT_TARGET_HL=y" >> ./common/arch/arm64/configs/gki_defconfig
-          echo "CONFIG_BRIDGE_VLAN_FILTERING=y" >> ./common/arch/arm64/configs/gki_defconfig
+          # echo "CONFIG_NETFILTER_XT_TARGET_HL=y" >> ./common/arch/arm64/configs/gki_defconfig
+          # echo "CONFIG_BRIDGE_VLAN_FILTERING=y" >> ./common/arch/arm64/configs/gki_defconfig
           # echo "CONFIG_SYSVIPC=y" >> ./common/arch/arm64/configs/gki_defconfig
           # echo "CONFIG_IPC_NS=y" >> ./common/arch/arm64/configs/gki_defconfig
           # echo "CONFIG_USER_NS=y" >> ./common/arch/arm64/configs/gki_defconfig
